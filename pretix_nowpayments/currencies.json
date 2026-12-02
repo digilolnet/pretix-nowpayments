@@ -1,0 +1,2125 @@
+{
+ "1inch": {
+  "logo": true,
+  "name": "1inch Network",
+  "network": "eth",
+  "ticker": "1inch"
+ },
+ "1inchbsc": {
+  "logo": true,
+  "name": "1Inch Network (BSC)",
+  "network": "bsc",
+  "ticker": "1inch"
+ },
+ "aave": {
+  "logo": true,
+  "name": "Aave",
+  "network": "eth",
+  "ticker": "aave"
+ },
+ "ada": {
+  "logo": true,
+  "name": "Cardano",
+  "network": "ada",
+  "ticker": "ada"
+ },
+ "ae": {
+  "logo": true,
+  "name": "Aeternity",
+  "network": "",
+  "ticker": "ae"
+ },
+ "aitech": {
+  "name": "Solidus Ai Tech",
+  "network": "bsc",
+  "ticker": "aitech"
+ },
+ "algo": {
+  "logo": true,
+  "name": "Algorand",
+  "network": "algo",
+  "ticker": "algo"
+ },
+ "ape": {
+  "name": "ApeCoin",
+  "network": "eth",
+  "ticker": "ape"
+ },
+ "apt": {
+  "logo": true,
+  "name": "Aptos",
+  "network": "apt",
+  "ticker": "apt"
+ },
+ "arb": {
+  "logo": true,
+  "name": "Arbitrum",
+  "network": "arbitrum",
+  "ticker": "arb"
+ },
+ "ark": {
+  "logo": true,
+  "name": "Ark",
+  "network": "ark",
+  "ticker": "ark"
+ },
+ "arpa": {
+  "logo": true,
+  "name": "ARPA Chain",
+  "network": "eth",
+  "ticker": "arpa"
+ },
+ "arpabsc": {
+  "logo": true,
+  "name": "ARPA (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "arpa"
+ },
+ "arv": {
+  "logo": true,
+  "name": "Ariva",
+  "network": "bsc",
+  "ticker": "arv"
+ },
+ "assethub": {
+  "logo": true,
+  "name": "Polkadot AssetHub",
+  "network": "assethub",
+  "ticker": "dot"
+ },
+ "asterbsc": {
+  "logo": true,
+  "name": "Aster",
+  "network": "bsc",
+  "ticker": "aster"
+ },
+ "atlas": {
+  "logo": true,
+  "name": "Star Atlas",
+  "network": "sol",
+  "ticker": "atlas"
+ },
+ "atom": {
+  "logo": true,
+  "name": "Cosmos",
+  "network": "atom",
+  "ticker": "atom"
+ },
+ "ava2bsc": {
+  "logo": true,
+  "name": "AVA (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "ava2"
+ },
+ "ava2erc20": {
+  "logo": true,
+  "name": "AVA (ERC20)",
+  "network": "eth",
+  "ticker": "ava2"
+ },
+ "avax": {
+  "logo": true,
+  "name": "AVAX",
+  "network": "xchain",
+  "ticker": "avax"
+ },
+ "avaxc": {
+  "logo": true,
+  "name": "Avalanche (C-Chain)",
+  "network": "cchain",
+  "ticker": "avax"
+ },
+ "avn": {
+  "logo": true,
+  "name": "AVNRich",
+  "network": "bsc",
+  "ticker": "avn"
+ },
+ "awebase": {
+  "logo": true,
+  "name": "AWE Network",
+  "network": "base",
+  "ticker": "awe"
+ },
+ "axs": {
+  "logo": true,
+  "name": "Axie Infinity",
+  "network": "eth",
+  "ticker": "axs"
+ },
+ "babydoge": {
+  "logo": true,
+  "name": "Baby Doge Coin",
+  "network": "bsc",
+  "ticker": "babydoge"
+ },
+ "bad": {
+  "name": "Bad Idea AI",
+  "network": "eth",
+  "ticker": "bad"
+ },
+ "banana": {
+  "name": "Banana Gun",
+  "network": "eth",
+  "ticker": "banana"
+ },
+ "bat": {
+  "logo": true,
+  "name": "Basic Attention Token",
+  "network": "eth",
+  "ticker": "bat"
+ },
+ "bazed": {
+  "logo": true,
+  "name": "Bazed Games",
+  "network": "eth",
+  "ticker": "bazed"
+ },
+ "bcd": {
+  "logo": true,
+  "name": "Bitcoin Diamond",
+  "network": "bcd",
+  "ticker": "bcd"
+ },
+ "bch": {
+  "logo": true,
+  "name": "Bitcoin Cash",
+  "network": "bch",
+  "ticker": "bch"
+ },
+ "befi": {
+  "logo": true,
+  "name": "BeFi Labs",
+  "network": "eth",
+  "ticker": "befi"
+ },
+ "bel": {
+  "logo": true,
+  "name": "Bella Protocol",
+  "network": "eth",
+  "ticker": "bel"
+ },
+ "belbsc": {
+  "logo": true,
+  "name": "Bella Protocol (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "bel"
+ },
+ "bera": {
+  "logo": true,
+  "name": "Berachain",
+  "network": "bera",
+  "ticker": "bera"
+ },
+ "bifierc20": {
+  "logo": true,
+  "name": "Beefy (Ethereum)",
+  "network": "eth",
+  "ticker": "bifi"
+ },
+ "blocks": {
+  "logo": true,
+  "name": "BLOCKS",
+  "network": "eth",
+  "ticker": "blocks"
+ },
+ "bnbbsc": {
+  "logo": true,
+  "name": "Binance Coin (BSC)",
+  "network": "bsc",
+  "ticker": "bnb"
+ },
+ "bone": {
+  "name": "Bone ShibaSwap",
+  "network": "eth",
+  "ticker": "bone"
+ },
+ "brettbase": {
+  "logo": true,
+  "name": "Brett (Based)",
+  "network": "base",
+  "ticker": "brett"
+ },
+ "brgbsc": {
+  "logo": true,
+  "name": "Bridge Oracle",
+  "network": "bsc",
+  "ticker": "brg"
+ },
+ "brise": {
+  "logo": true,
+  "name": "Bitgert",
+  "network": "bsc",
+  "ticker": "brise"
+ },
+ "brisemainnet": {
+  "logo": true,
+  "name": "Bitgert Mainnet",
+  "network": "brisemainnet",
+  "ticker": "brise"
+ },
+ "bsv": {
+  "logo": true,
+  "name": "Bitcoin SV",
+  "network": "bsv",
+  "ticker": "bsv"
+ },
+ "btc": {
+  "logo": true,
+  "name": "Bitcoin",
+  "network": "btc",
+  "ticker": "btc"
+ },
+ "btfa": {
+  "logo": true,
+  "name": "Banana Task Force Ape",
+  "network": "eth",
+  "ticker": "btfa"
+ },
+ "btg": {
+  "logo": true,
+  "name": "Bitcoin Gold",
+  "network": "btg",
+  "ticker": "btg"
+ },
+ "bttc": {
+  "logo": true,
+  "name": "BitTorrent-New (TRC 20)",
+  "network": "trx",
+  "ticker": "bttc"
+ },
+ "busd": {
+  "logo": true,
+  "name": "Binance USD",
+  "network": "eth",
+  "ticker": "busd"
+ },
+ "busdbsc": {
+  "logo": true,
+  "name": "Binance USD",
+  "network": "bsc",
+  "ticker": "busd"
+ },
+ "c98": {
+  "logo": true,
+  "name": "Coin98",
+  "network": "bsc",
+  "ticker": "c98"
+ },
+ "cake": {
+  "logo": true,
+  "name": "CAKE",
+  "network": "bsc",
+  "ticker": "cake"
+ },
+ "cati": {
+  "name": "Catizen",
+  "network": "ton",
+  "ticker": "cati"
+ },
+ "catston": {
+  "logo": true,
+  "name": "Cats",
+  "network": "ton",
+  "ticker": "cats"
+ },
+ "cfx": {
+  "logo": true,
+  "name": "Conflux",
+  "network": "bsc",
+  "ticker": "cfx"
+ },
+ "cfxmainnet": {
+  "logo": true,
+  "name": "Conflux",
+  "network": "cfx",
+  "ticker": "cfx"
+ },
+ "cgpt": {
+  "logo": true,
+  "name": "ChainGPT (Ethereum)",
+  "network": "eth",
+  "ticker": "cgpt"
+ },
+ "cgptbsc": {
+  "logo": true,
+  "name": "ChainGPT (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "cgpt"
+ },
+ "chiparb": {
+  "logo": true,
+  "name": "USD.AI",
+  "network": "arbitrum",
+  "ticker": "chip"
+ },
+ "chr": {
+  "logo": true,
+  "name": "CHR",
+  "network": "eth",
+  "ticker": "chr"
+ },
+ "chz": {
+  "logo": true,
+  "name": "Chiliz",
+  "network": "eth",
+  "ticker": "chz"
+ },
+ "cns": {
+  "logo": true,
+  "name": "CentricSwap",
+  "network": "bsc",
+  "ticker": "cns"
+ },
+ "coti": {
+  "logo": true,
+  "name": "COTI",
+  "network": "eth",
+  "ticker": "coti"
+ },
+ "cro": {
+  "logo": true,
+  "name": "Cronos",
+  "network": "eth",
+  "ticker": "cro"
+ },
+ "cromainnet": {
+  "logo": true,
+  "name": "Cronos(Mainnet)",
+  "network": "cro",
+  "ticker": "cro"
+ },
+ "cspr": {
+  "logo": true,
+  "name": "Casper (Mainnet)",
+  "network": "cspr",
+  "ticker": "cspr"
+ },
+ "cswap": {
+  "logo": true,
+  "name": "ChainSwap",
+  "network": "eth",
+  "ticker": "cswap"
+ },
+ "ctsi": {
+  "logo": true,
+  "name": "Cartesi",
+  "network": "eth",
+  "ticker": "ctsi"
+ },
+ "cudos": {
+  "logo": true,
+  "name": "Cudos",
+  "network": "eth",
+  "ticker": "cudos"
+ },
+ "cult": {
+  "name": "Cult DAO",
+  "network": "eth",
+  "ticker": "cult"
+ },
+ "cvc": {
+  "logo": true,
+  "name": "Civic",
+  "network": "eth",
+  "ticker": "cvc"
+ },
+ "daddy": {
+  "name": "Daddy Tate",
+  "network": "sol",
+  "ticker": "daddy"
+ },
+ "dai": {
+  "logo": true,
+  "name": "DAI",
+  "network": "eth",
+  "ticker": "dai"
+ },
+ "daiarb": {
+  "logo": true,
+  "name": "DAIARB",
+  "network": "arbitrum",
+  "ticker": "dai"
+ },
+ "dao": {
+  "logo": true,
+  "name": "DAO Maker",
+  "network": "eth",
+  "ticker": "dao"
+ },
+ "dash": {
+  "logo": true,
+  "name": "Dash",
+  "network": "dash",
+  "ticker": "dash"
+ },
+ "dcr": {
+  "logo": true,
+  "name": "Decred",
+  "network": "dcr",
+  "ticker": "dcr"
+ },
+ "dgb": {
+  "logo": true,
+  "name": "DigiByte",
+  "network": "dgb",
+  "ticker": "dgb"
+ },
+ "dgd": {
+  "logo": true,
+  "name": "DigixDAO",
+  "network": "eth",
+  "ticker": "dgd"
+ },
+ "dgi": {
+  "logo": true,
+  "name": "DGI Game",
+  "network": "eth",
+  "ticker": "dgi"
+ },
+ "dgmoon": {
+  "logo": true,
+  "name": "DogeMoon",
+  "network": "bsc",
+  "ticker": "dgmoon"
+ },
+ "dino": {
+  "logo": true,
+  "name": "DinoLFG",
+  "network": "eth",
+  "ticker": "dino"
+ },
+ "divi": {
+  "logo": true,
+  "name": "Divi",
+  "network": "divi",
+  "ticker": "divi"
+ },
+ "doge": {
+  "logo": true,
+  "name": "Dogecoin",
+  "network": "doge",
+  "ticker": "doge"
+ },
+ "dogecoin": {
+  "name": "Buff Doge Coin",
+  "network": "bsc",
+  "ticker": "dogecoin"
+ },
+ "dogs": {
+  "logo": true,
+  "name": "Dogs",
+  "network": "ton",
+  "ticker": "dogs"
+ },
+ "egld": {
+  "logo": true,
+  "name": "MultiversX",
+  "network": "egld",
+  "ticker": "egld"
+ },
+ "egldbsc": {
+  "logo": true,
+  "name": "MultiversX (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "egld"
+ },
+ "enj": {
+  "logo": true,
+  "name": "Enjin Coin",
+  "network": "eth",
+  "ticker": "enj"
+ },
+ "eos": {
+  "logo": true,
+  "memo": true,
+  "name": "EOS",
+  "network": "eos",
+  "ticker": "eos"
+ },
+ "epic": {
+  "logo": true,
+  "name": "EpicCash",
+  "network": "epic",
+  "ticker": "epic"
+ },
+ "etc": {
+  "logo": true,
+  "name": "Ethereum Classic",
+  "network": "etc",
+  "ticker": "etc"
+ },
+ "eth": {
+  "logo": true,
+  "name": "Ethereum",
+  "network": "eth",
+  "ticker": "eth"
+ },
+ "etharb": {
+  "logo": true,
+  "name": "Ethereum (Arbitrum)",
+  "network": "arbitrum",
+  "ticker": "eth"
+ },
+ "ethbase": {
+  "logo": true,
+  "name": "Ethereum (Base)",
+  "network": "base",
+  "ticker": "eth"
+ },
+ "ethbsc": {
+  "logo": true,
+  "name": "Ethereum (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "eth"
+ },
+ "ethlna": {
+  "logo": true,
+  "name": "Ethereum (Linea)",
+  "network": "lna",
+  "ticker": "eth"
+ },
+ "ethw": {
+  "logo": true,
+  "name": "EthereumPoW",
+  "network": "ethw",
+  "ticker": "ethw"
+ },
+ "eurr": {
+  "logo": true,
+  "name": "StablR Euro",
+  "network": "eth",
+  "ticker": "eurr"
+ },
+ "fdusdbsc": {
+  "logo": true,
+  "name": "First Digital USD (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "fdusd"
+ },
+ "fdusderc20": {
+  "logo": true,
+  "name": "First Digital USD",
+  "network": "eth",
+  "ticker": "fdusd"
+ },
+ "feg": {
+  "logo": true,
+  "name": "FEG Token",
+  "network": "eth",
+  "ticker": "feg"
+ },
+ "fil": {
+  "logo": true,
+  "name": "Filecoin",
+  "network": "fil",
+  "ticker": "fil"
+ },
+ "fitfi": {
+  "logo": true,
+  "name": "Step App (AVAXC)",
+  "network": "avaxc",
+  "ticker": "fitfi"
+ },
+ "floki": {
+  "logo": true,
+  "name": "Floki (ERC20)",
+  "network": "eth",
+  "ticker": "floki"
+ },
+ "flokibsc": {
+  "logo": true,
+  "name": "Floki (BSC)",
+  "network": "bsc",
+  "ticker": "floki"
+ },
+ "fluf": {
+  "logo": true,
+  "name": "Fluffy Coin",
+  "network": "bsc",
+  "ticker": "fluf"
+ },
+ "front": {
+  "logo": true,
+  "name": "Frontier",
+  "network": "eth",
+  "ticker": "front"
+ },
+ "ftm": {
+  "logo": true,
+  "name": "Fantom (ERC20)",
+  "network": "eth",
+  "ticker": "ftm"
+ },
+ "ftmmainnet": {
+  "logo": true,
+  "name": "Fantom (Mainnet)",
+  "network": "ftm",
+  "ticker": "ftm"
+ },
+ "ftn": {
+  "logo": true,
+  "name": "Fasttoken (Bahamut)",
+  "network": "ftn",
+  "ticker": "ftn"
+ },
+ "ftt": {
+  "logo": true,
+  "name": "FTT",
+  "network": "eth",
+  "ticker": "ftt"
+ },
+ "fun": {
+  "logo": true,
+  "name": "FUNToken",
+  "network": "eth",
+  "ticker": "fun"
+ },
+ "gafa": {
+  "logo": true,
+  "name": "Gafa",
+  "network": "bsc",
+  "ticker": "gafa"
+ },
+ "gal": {
+  "logo": true,
+  "name": "Project Galaxy",
+  "network": "bsc",
+  "ticker": "gal"
+ },
+ "galaerc20": {
+  "logo": true,
+  "name": "GALAERC20",
+  "network": "eth",
+  "ticker": "gala"
+ },
+ "gari": {
+  "logo": true,
+  "name": "Gari",
+  "network": "sol",
+  "ticker": "gari"
+ },
+ "gas": {
+  "logo": true,
+  "name": "NeoGas",
+  "network": "neo",
+  "ticker": "gas"
+ },
+ "gbsc": {
+  "logo": true,
+  "name": "Gravity (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "g"
+ },
+ "gerc20": {
+  "logo": true,
+  "name": "Gravity",
+  "network": "eth",
+  "ticker": "g"
+ },
+ "geth": {
+  "logo": true,
+  "name": "Guarded Ether (ERC20)",
+  "network": "eth",
+  "ticker": "geth"
+ },
+ "ggtkn": {
+  "logo": true,
+  "name": "GG TOKEN",
+  "network": "bsc",
+  "ticker": "ggtkn"
+ },
+ "ghc": {
+  "name": "Galaxy Heroes Coin",
+  "network": "bsc",
+  "ticker": "ghc"
+ },
+ "gmx": {
+  "logo": true,
+  "name": "GMX (AVAX C-CHAIN)",
+  "network": "avaxc",
+  "ticker": "gmx"
+ },
+ "gmxarb": {
+  "logo": true,
+  "name": "GMX (Arbitrum One)",
+  "network": "arbitrum",
+  "ticker": "gmx"
+ },
+ "grape": {
+  "logo": true,
+  "name": "GrapeCoin",
+  "network": "bsc",
+  "ticker": "grape"
+ },
+ "grs": {
+  "logo": true,
+  "name": "Groestlcoin",
+  "network": "grs",
+  "ticker": "grs"
+ },
+ "grt": {
+  "logo": true,
+  "name": "The Graph",
+  "network": "eth",
+  "ticker": "grt"
+ },
+ "gspi": {
+  "logo": true,
+  "name": "Shopping.io Governance",
+  "network": "bsc",
+  "ticker": "gspi"
+ },
+ "gt": {
+  "logo": true,
+  "name": "Gatechain Token",
+  "network": "eth",
+  "ticker": "gt"
+ },
+ "guard": {
+  "logo": true,
+  "name": "Guardian",
+  "network": "bsc",
+  "ticker": "guard"
+ },
+ "gusd": {
+  "logo": true,
+  "name": "GUSD",
+  "network": "eth",
+  "ticker": "gusd"
+ },
+ "hbar": {
+  "logo": true,
+  "name": "Hedera Hashgraph",
+  "network": "hbar",
+  "ticker": "hbar"
+ },
+ "hex": {
+  "logo": true,
+  "name": "Hex",
+  "network": "eth",
+  "ticker": "hex"
+ },
+ "hmstr": {
+  "name": "Hamster Combat",
+  "network": "ton",
+  "ticker": "hmstr"
+ },
+ "hoge": {
+  "logo": true,
+  "name": "HOGE",
+  "network": "eth",
+  "ticker": "hoge"
+ },
+ "hot": {
+  "logo": true,
+  "name": "HOT",
+  "network": "eth",
+  "ticker": "hot"
+ },
+ "hotcross": {
+  "logo": true,
+  "name": "Hot Cross",
+  "network": "bsc",
+  "ticker": "hotcross"
+ },
+ "ht": {
+  "logo": true,
+  "name": "Huobi Token",
+  "network": "eth",
+  "ticker": "ht"
+ },
+ "hype": {
+  "logo": true,
+  "name": "Hyperliquid (HyperEVM)",
+  "network": "hyperevm",
+  "ticker": "hype"
+ },
+ "icx": {
+  "logo": true,
+  "name": "ICON",
+  "network": "icx",
+  "ticker": "icx"
+ },
+ "id": {
+  "logo": true,
+  "name": "Space ID",
+  "network": "eth",
+  "ticker": "space-id"
+ },
+ "idbsc": {
+  "logo": true,
+  "name": "Space ID",
+  "network": "bsc",
+  "ticker": "space-id"
+ },
+ "ilv": {
+  "name": "Illuvium",
+  "network": "eth",
+  "ticker": "ilv"
+ },
+ "inj": {
+  "logo": true,
+  "name": "Injective Protocol (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "inj"
+ },
+ "injerc20": {
+  "logo": true,
+  "name": "Injective (ERC20)",
+  "network": "eth",
+  "ticker": "inj"
+ },
+ "injmainnet": {
+  "logo": true,
+  "name": "Injective Protocol",
+  "network": "inj",
+  "ticker": "inj"
+ },
+ "iota": {
+  "logo": true,
+  "name": "IOTA",
+  "network": "iota",
+  "ticker": "iota"
+ },
+ "iotx": {
+  "logo": true,
+  "name": "IOTX",
+  "network": "iotx",
+  "ticker": "iotx"
+ },
+ "ipmb": {
+  "logo": true,
+  "name": "IPMB Token (Polygon)",
+  "network": "matic",
+  "ticker": "ipmb"
+ },
+ "jasmy": {
+  "logo": true,
+  "name": "JasmyCoin",
+  "network": "eth",
+  "ticker": "jasmy"
+ },
+ "jetton": {
+  "logo": true,
+  "name": "JetTon Games",
+  "network": "ton",
+  "ticker": "jetton"
+ },
+ "jst": {
+  "logo": true,
+  "name": "Just",
+  "network": "trx",
+  "ticker": "jst"
+ },
+ "kaia": {
+  "logo": true,
+  "name": "Kaia",
+  "network": "kaia",
+  "ticker": "kaia"
+ },
+ "kas": {
+  "logo": true,
+  "name": "Kaspa",
+  "network": "kas",
+  "ticker": "kas"
+ },
+ "keanu": {
+  "logo": true,
+  "name": "KEANU",
+  "network": "eth",
+  "ticker": "keanu"
+ },
+ "kiba": {
+  "logo": true,
+  "name": "Kiba Inu (ERC20)",
+  "network": "eth",
+  "ticker": "kiba"
+ },
+ "kibabsc": {
+  "logo": true,
+  "name": "Kiba Inu (BSC)",
+  "network": "bsc",
+  "ticker": "kiba"
+ },
+ "kishu": {
+  "logo": true,
+  "name": "KISHU",
+  "network": "eth",
+  "ticker": "kishu"
+ },
+ "klay": {
+  "name": "Klaytn",
+  "network": "klay",
+  "ticker": "klay"
+ },
+ "klv": {
+  "logo": true,
+  "name": "Klever",
+  "network": "trx",
+  "ticker": "klv"
+ },
+ "klvmainnet": {
+  "logo": true,
+  "name": "Klever",
+  "network": "klv",
+  "ticker": "klv"
+ },
+ "kmd": {
+  "logo": true,
+  "name": "Komodo",
+  "network": "kmd",
+  "ticker": "kmd"
+ },
+ "knc": {
+  "logo": true,
+  "name": "Kyber Network Crystal",
+  "network": "eth",
+  "ticker": "knc"
+ },
+ "ktabase": {
+  "logo": true,
+  "name": "Keeta",
+  "network": "base",
+  "ticker": "kta"
+ },
+ "lbperc20": {
+  "logo": true,
+  "name": "Launchblock.com",
+  "network": "eth",
+  "ticker": "lbp"
+ },
+ "leash": {
+  "logo": true,
+  "name": "Doge Killer",
+  "network": "eth",
+  "ticker": "leash"
+ },
+ "lgcy": {
+  "logo": true,
+  "name": "LGCY Network",
+  "network": "eth",
+  "ticker": "lgcy"
+ },
+ "lingo": {
+  "logo": true,
+  "name": "Lingo",
+  "network": "base",
+  "ticker": "lingo"
+ },
+ "link": {
+  "logo": true,
+  "name": "Chainlink",
+  "network": "eth",
+  "ticker": "link"
+ },
+ "lnq": {
+  "name": "LinqAI",
+  "network": "eth",
+  "ticker": "lnq"
+ },
+ "lsk": {
+  "logo": true,
+  "name": "Lisk",
+  "network": "lsk",
+  "ticker": "lsk"
+ },
+ "ltc": {
+  "logo": true,
+  "name": "Litecoin",
+  "network": "ltc",
+  "ticker": "ltc"
+ },
+ "luna": {
+  "logo": true,
+  "memo": true,
+  "name": "Terra",
+  "network": "luna",
+  "ticker": "luna"
+ },
+ "lunc": {
+  "logo": true,
+  "memo": true,
+  "name": "Terra Classic",
+  "network": "lunc",
+  "ticker": "lunc"
+ },
+ "major": {
+  "logo": true,
+  "name": "Major",
+  "network": "ton",
+  "ticker": "major"
+ },
+ "mana": {
+  "logo": true,
+  "name": "Decentraland",
+  "network": "eth",
+  "ticker": "mana"
+ },
+ "marsh": {
+  "logo": true,
+  "name": "Unmarshal",
+  "network": "bsc",
+  "ticker": "marsh"
+ },
+ "matic": {
+  "logo": true,
+  "name": "Matic (ERC20)",
+  "network": "eth",
+  "ticker": "matic"
+ },
+ "maticmainnet": {
+  "logo": true,
+  "name": "Polygon",
+  "network": "matic",
+  "ticker": "matic"
+ },
+ "maticusdce": {
+  "logo": true,
+  "name": "USD Coin Bridged (Polygon)",
+  "network": "matic",
+  "ticker": "maticusdce"
+ },
+ "mco": {
+  "logo": true,
+  "name": "MCO",
+  "network": "eth",
+  "ticker": "mco"
+ },
+ "memhash": {
+  "logo": true,
+  "memo": true,
+  "name": "Memhash",
+  "network": "ton",
+  "ticker": "memhash"
+ },
+ "mew": {
+  "logo": true,
+  "name": "cat in a dogs world",
+  "network": "sol",
+  "ticker": "mew"
+ },
+ "mog": {
+  "logo": true,
+  "name": "Mog Coin",
+  "network": "eth",
+  "ticker": "mog"
+ },
+ "mogbase": {
+  "logo": true,
+  "name": "Mog Coin (Base)",
+  "network": "base",
+  "ticker": "mog"
+ },
+ "mx": {
+  "logo": true,
+  "name": "MX",
+  "network": "eth",
+  "ticker": "mx"
+ },
+ "myro": {
+  "logo": true,
+  "name": "Myro",
+  "network": "sol",
+  "ticker": "myro"
+ },
+ "nano": {
+  "logo": true,
+  "name": "Nano",
+  "network": "nano",
+  "ticker": "xno"
+ },
+ "near": {
+  "logo": true,
+  "name": "Near",
+  "network": "near",
+  "ticker": "near"
+ },
+ "neiroerc20": {
+  "name": "Neiro Ethereum",
+  "network": "eth",
+  "ticker": "neiroeth"
+ },
+ "neo": {
+  "logo": true,
+  "name": "NEO",
+  "network": "neo",
+  "ticker": "neo"
+ },
+ "netvr": {
+  "logo": true,
+  "name": "Netvrk (Ethereum)",
+  "network": "eth",
+  "ticker": "netvr"
+ },
+ "never": {
+  "logo": true,
+  "name": "NEVER",
+  "network": "sol",
+  "ticker": "never"
+ },
+ "newterc20": {
+  "logo": true,
+  "name": "Newton Network (Ethereum)",
+  "network": "eth",
+  "ticker": "newt"
+ },
+ "nfaierc20": {
+  "logo": true,
+  "name": "Not Financial Advice",
+  "network": "eth",
+  "ticker": "nfai"
+ },
+ "nftb": {
+  "logo": true,
+  "name": "NFTb",
+  "network": "bsc",
+  "ticker": "nftb"
+ },
+ "niko": {
+  "name": "NikolAI",
+  "network": "ton",
+  "ticker": "niko"
+ },
+ "not": {
+  "logo": true,
+  "name": "Notcoin",
+  "network": "ton",
+  "ticker": "not"
+ },
+ "now": {
+  "logo": true,
+  "name": "ChangeNOW",
+  "network": "eth",
+  "ticker": "now"
+ },
+ "npxs": {
+  "logo": true,
+  "name": "Pundi-x",
+  "network": "eth",
+  "ticker": "npxs"
+ },
+ "ntvrk": {
+  "name": "Netvrk",
+  "network": "eth",
+  "ticker": "ntvrk"
+ },
+ "nwc": {
+  "logo": true,
+  "name": "NWC",
+  "network": "eth",
+  "ticker": "nwc"
+ },
+ "ocean": {
+  "logo": true,
+  "name": "Ocean Protocol",
+  "network": "eth",
+  "ticker": "ocean"
+ },
+ "okb": {
+  "logo": true,
+  "name": "OKB",
+  "network": "eth",
+  "ticker": "okb"
+ },
+ "om": {
+  "logo": true,
+  "name": "OM",
+  "network": "eth",
+  "ticker": "om"
+ },
+ "omg": {
+  "logo": true,
+  "name": "OMG Network",
+  "network": "eth",
+  "ticker": "omg"
+ },
+ "one": {
+  "logo": true,
+  "name": "Harmony",
+  "network": "one",
+  "ticker": "one"
+ },
+ "onigi": {
+  "logo": true,
+  "name": "Onigiri Neko",
+  "network": "eth",
+  "ticker": "onigi"
+ },
+ "ont": {
+  "logo": true,
+  "name": "Ontology",
+  "network": "ont",
+  "ticker": "ont"
+ },
+ "opusdce": {
+  "logo": true,
+  "name": "USD Coin Bridged (Optimism)",
+  "network": "op",
+  "ticker": "opusdce"
+ },
+ "pax": {
+  "logo": true,
+  "name": "Paxos",
+  "network": "eth",
+  "ticker": "pax"
+ },
+ "peipei": {
+  "logo": true,
+  "name": "PeiPei (Ethereum)",
+  "network": "eth",
+  "ticker": "peipei"
+ },
+ "peng": {
+  "logo": true,
+  "name": "Peng",
+  "network": "sol",
+  "ticker": "peng"
+ },
+ "pepe": {
+  "logo": true,
+  "name": "Pepe",
+  "network": "eth",
+  "ticker": "pepe"
+ },
+ "pew": {
+  "logo": true,
+  "name": "pepe in a memes world",
+  "network": "eth",
+  "ticker": "pew"
+ },
+ "pika": {
+  "logo": true,
+  "name": "Pika",
+  "network": "eth",
+  "ticker": "pika"
+ },
+ "pit": {
+  "logo": true,
+  "name": "PITBULL",
+  "network": "bsc",
+  "ticker": "pit"
+ },
+ "pivx": {
+  "logo": true,
+  "name": "Pivx",
+  "network": "pivx",
+  "ticker": "pivx"
+ },
+ "pls": {
+  "logo": true,
+  "name": "Pulsechain",
+  "network": "pulse",
+  "ticker": "pls"
+ },
+ "plx": {
+  "logo": true,
+  "name": "Pullix",
+  "network": "eth",
+  "ticker": "plx"
+ },
+ "ponke": {
+  "logo": true,
+  "name": "Ponke",
+  "network": "sol",
+  "ticker": "ponke"
+ },
+ "poodl": {
+  "logo": true,
+  "name": "Poodl Token",
+  "network": "bsc",
+  "ticker": "poodl"
+ },
+ "poolx": {
+  "logo": true,
+  "name": "Poolz Finance",
+  "network": "bsc",
+  "ticker": "poolx"
+ },
+ "poolz": {
+  "logo": true,
+  "name": "Poolz Finance",
+  "network": "bsc",
+  "ticker": "poolz"
+ },
+ "pyusd": {
+  "logo": true,
+  "name": "PayPal USD",
+  "network": "eth",
+  "ticker": "pyusd"
+ },
+ "pyusdsol": {
+  "logo": true,
+  "name": "PayPal USD (Solana)",
+  "network": "sol",
+  "ticker": "pyusd"
+ },
+ "qie": {
+  "logo": true,
+  "name": "QIE Blockchain",
+  "network": "qie",
+  "ticker": "qie"
+ },
+ "qtum": {
+  "logo": true,
+  "name": "Qtum",
+  "network": "qtum",
+  "ticker": "qtum"
+ },
+ "quack": {
+  "logo": true,
+  "name": "RichQuack",
+  "network": "bsc",
+  "ticker": "quack"
+ },
+ "raca": {
+  "logo": true,
+  "name": "Radio Caca",
+  "network": "bsc",
+  "ticker": "raca"
+ },
+ "raincoin": {
+  "name": "Rain Coin",
+  "network": "matic",
+  "ticker": "raincoin"
+ },
+ "raveerc20": {
+  "logo": true,
+  "name": "RaveDAO",
+  "network": "eth",
+  "ticker": "rave"
+ },
+ "rbif": {
+  "logo": true,
+  "name": "Robo Inu Finance",
+  "network": "eth",
+  "ticker": "rbif"
+ },
+ "rep": {
+  "logo": true,
+  "name": "Augur",
+  "network": "eth",
+  "ticker": "rep"
+ },
+ "rjvbsc": {
+  "logo": true,
+  "name": "Rejuve.AI (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "rjv"
+ },
+ "rjverc20": {
+  "logo": true,
+  "name": "Rejuve.AI (Ethereum)",
+  "network": "eth",
+  "ticker": "rjv"
+ },
+ "rune": {
+  "logo": true,
+  "name": "THORChain",
+  "network": "rune",
+  "ticker": "rune"
+ },
+ "rvn": {
+  "logo": true,
+  "name": "Ravencoin",
+  "network": "rvn",
+  "ticker": "rvn"
+ },
+ "rxcg": {
+  "logo": true,
+  "name": "RXCGames",
+  "network": "bsc",
+  "ticker": "rxcg"
+ },
+ "s": {
+  "logo": true,
+  "name": "Sonic (ex. FTM)",
+  "network": "sonic",
+  "ticker": "s"
+ },
+ "sand": {
+  "logo": true,
+  "name": "The Sandbox",
+  "network": "eth",
+  "ticker": "sand"
+ },
+ "scrat": {
+  "logo": true,
+  "name": "Scrat",
+  "network": "sol",
+  "ticker": "scrat"
+ },
+ "sei": {
+  "logo": true,
+  "memo": true,
+  "name": "Sei",
+  "network": "sei",
+  "ticker": "sei"
+ },
+ "sfund": {
+  "name": "Seedify.fund",
+  "network": "bsc",
+  "ticker": "sfund"
+ },
+ "shib": {
+  "logo": true,
+  "name": "Shiba Inu",
+  "network": "eth",
+  "ticker": "shib"
+ },
+ "shibbsc": {
+  "logo": true,
+  "name": "Shiba Inu (BSC)",
+  "network": "bsc",
+  "ticker": "shib"
+ },
+ "siduserc20": {
+  "logo": true,
+  "name": "Sidus (Ethereum)",
+  "network": "eth",
+  "ticker": "sidus"
+ },
+ "snek": {
+  "name": "Snek",
+  "network": "ada",
+  "ticker": "snek"
+ },
+ "snsy": {
+  "logo": true,
+  "name": "Sensay",
+  "network": "eth",
+  "ticker": "snsy"
+ },
+ "sol": {
+  "logo": true,
+  "name": "Solana",
+  "network": "sol",
+  "ticker": "sol"
+ },
+ "somibsc": {
+  "logo": true,
+  "name": "Somnia",
+  "network": "bsc",
+  "ticker": "somi"
+ },
+ "soon": {
+  "logo": true,
+  "name": "TON Station",
+  "network": "ton",
+  "ticker": "soon"
+ },
+ "spi": {
+  "logo": true,
+  "name": "Shopping.io",
+  "network": "eth",
+  "ticker": "spi"
+ },
+ "srk": {
+  "logo": true,
+  "name": "SRK",
+  "network": "eth",
+  "ticker": "srk"
+ },
+ "stkk": {
+  "logo": true,
+  "name": "Streakk",
+  "network": "bsc",
+  "ticker": "stkk"
+ },
+ "stpt": {
+  "logo": true,
+  "name": "STP Network",
+  "network": "eth",
+  "ticker": "stpt"
+ },
+ "strax": {
+  "logo": true,
+  "name": "Stratis",
+  "network": "strax",
+  "ticker": "strax"
+ },
+ "strkmainnet": {
+  "logo": true,
+  "name": "Starknet",
+  "network": "strk",
+  "ticker": "strk"
+ },
+ "stx": {
+  "logo": true,
+  "name": "Stacks",
+  "network": "stx",
+  "ticker": "stx"
+ },
+ "stzent": {
+  "logo": true,
+  "name": "stZENT",
+  "network": "eth",
+  "ticker": "stzent"
+ },
+ "sui": {
+  "logo": true,
+  "name": "Sui",
+  "network": "sui",
+  "ticker": "sui"
+ },
+ "sun": {
+  "logo": true,
+  "name": "sun",
+  "network": "trx",
+  "ticker": "sun"
+ },
+ "super": {
+  "logo": true,
+  "name": "SUPER",
+  "network": "eth",
+  "ticker": "super"
+ },
+ "sxpmainnet": {
+  "logo": true,
+  "name": "Solar Network",
+  "network": "sxp",
+  "ticker": "sxp"
+ },
+ "sysevm": {
+  "logo": true,
+  "name": "Syscoin EVM",
+  "network": "sysevm",
+  "ticker": "sys"
+ },
+ "tenshi": {
+  "logo": true,
+  "name": "Tenshi",
+  "network": "eth",
+  "ticker": "tenshi"
+ },
+ "tet": {
+  "logo": true,
+  "name": "Tectum",
+  "network": "eth",
+  "ticker": "tet"
+ },
+ "tfuel": {
+  "logo": true,
+  "name": "TFUEL",
+  "network": "theta",
+  "ticker": "tfuel"
+ },
+ "theta": {
+  "logo": true,
+  "name": "THETA",
+  "network": "theta",
+  "ticker": "theta"
+ },
+ "tko": {
+  "logo": true,
+  "name": "Tokocrypto",
+  "network": "bsc",
+  "ticker": "tko"
+ },
+ "tlos": {
+  "logo": true,
+  "name": "Telos(BSC)",
+  "network": "bsc",
+  "ticker": "tlos"
+ },
+ "tloserc20": {
+  "logo": true,
+  "name": "Telos(ETH)",
+  "network": "eth",
+  "ticker": "tlos"
+ },
+ "tomo": {
+  "logo": true,
+  "name": "TomoChain",
+  "network": "eth",
+  "ticker": "tomo"
+ },
+ "ton": {
+  "logo": true,
+  "name": "Gram (ex Ton/TonCoin)",
+  "network": "ton",
+  "ticker": "ton"
+ },
+ "trump": {
+  "name": "OFFICIAL TRUMP",
+  "network": "sol",
+  "ticker": "trump"
+ },
+ "trvl": {
+  "logo": true,
+  "name": "DTravel",
+  "network": "eth",
+  "ticker": "trvl"
+ },
+ "trx": {
+  "logo": true,
+  "name": "Tron",
+  "network": "trx",
+  "ticker": "trx"
+ },
+ "ttc": {
+  "logo": true,
+  "name": "TechTrees",
+  "network": "bsc",
+  "ticker": "ttc"
+ },
+ "tup": {
+  "logo": true,
+  "name": "TenUp",
+  "network": "eth",
+  "ticker": "tup"
+ },
+ "tusdtrc20": {
+  "logo": true,
+  "name": "TrueUSD (Tron)",
+  "network": "trx",
+  "ticker": "tusd"
+ },
+ "uni": {
+  "logo": true,
+  "name": "Uniswap",
+  "network": "eth",
+  "ticker": "uni"
+ },
+ "usaterc20": {
+  "logo": true,
+  "name": "USAT",
+  "network": "eth",
+  "ticker": "usat"
+ },
+ "usd1apt": {
+  "logo": true,
+  "name": "World Liberty Financial USD (Aptos)",
+  "network": "apt",
+  "ticker": "usd1"
+ },
+ "usd1bsc": {
+  "logo": true,
+  "name": "World Liberty Financial USD (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "usd1"
+ },
+ "usd1erc20": {
+  "logo": true,
+  "name": "World Liberty Financial USD (Ethereum)",
+  "network": "eth",
+  "ticker": "usd1"
+ },
+ "usd1sol": {
+  "logo": true,
+  "name": "World Liberty Financial USD (Solana)",
+  "network": "sol",
+  "ticker": "usd1"
+ },
+ "usd1trc20": {
+  "logo": true,
+  "name": "World Liberty Financial USD (TRON)",
+  "network": "trx",
+  "ticker": "usd1"
+ },
+ "usdc": {
+  "logo": true,
+  "name": "USD Coin (Ethereum)",
+  "network": "eth",
+  "ticker": "usdc"
+ },
+ "usdcalgo": {
+  "logo": true,
+  "name": "USD Coin (Algorand)",
+  "network": "algo",
+  "ticker": "usdc"
+ },
+ "usdcarb": {
+  "logo": true,
+  "name": "USD Coin Arbitrum One",
+  "network": "arbitrum",
+  "ticker": "usdc"
+ },
+ "usdcarc20": {
+  "logo": true,
+  "name": "USD Coin (AVAX C-CHAIN)",
+  "network": "avaxc",
+  "ticker": "usdc"
+ },
+ "usdcbase": {
+  "logo": true,
+  "name": "USD Coin (Base)",
+  "network": "base",
+  "ticker": "usdc"
+ },
+ "usdcbsc": {
+  "logo": true,
+  "name": "USD Coin (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "usdc"
+ },
+ "usdcmatic": {
+  "logo": true,
+  "name": "USD Coin (Polygon)",
+  "network": "matic",
+  "ticker": "usdc"
+ },
+ "usdcop": {
+  "logo": true,
+  "name": "USD Coin (Optimism)",
+  "network": "op",
+  "ticker": "usdc"
+ },
+ "usdcsol": {
+  "logo": true,
+  "name": "USD Coin (Solana)",
+  "network": "sol",
+  "ticker": "usdc"
+ },
+ "usddtrc20": {
+  "logo": true,
+  "name": "USDD (TRC20)",
+  "network": "trx",
+  "ticker": "usdd"
+ },
+ "usde": {
+  "logo": true,
+  "name": "Ethena USDe",
+  "network": "eth",
+  "ticker": "usde"
+ },
+ "usdj": {
+  "logo": true,
+  "name": "USDJ",
+  "network": "trx",
+  "ticker": "usdj"
+ },
+ "usdp": {
+  "logo": true,
+  "name": "Pax Dollar",
+  "network": "eth",
+  "ticker": "usdp"
+ },
+ "usdr": {
+  "logo": true,
+  "name": "StablR USD",
+  "network": "eth",
+  "ticker": "usdr"
+ },
+ "usdserc20": {
+  "logo": true,
+  "name": "USDS (Ethereum)",
+  "network": "eth",
+  "ticker": "usds"
+ },
+ "usdssol": {
+  "logo": true,
+  "name": "USDS (Solana)",
+  "network": "sol",
+  "ticker": "usds"
+ },
+ "usdtarb": {
+  "logo": true,
+  "name": "Tether (Arbitrum One)",
+  "network": "arbitrum",
+  "ticker": "usdt"
+ },
+ "usdtarc20": {
+  "logo": true,
+  "name": "Tether (AVAX C-CHAIN)",
+  "network": "avaxc",
+  "ticker": "usdt"
+ },
+ "usdtbsc": {
+  "logo": true,
+  "name": "Tether USD (BSC)",
+  "network": "bsc",
+  "ticker": "usdt"
+ },
+ "usdtcelo": {
+  "logo": true,
+  "name": "Tether USD (CELO)",
+  "network": "celo",
+  "ticker": "usdt"
+ },
+ "usdterc20": {
+  "logo": true,
+  "name": "Tether USD (Ethereum)",
+  "network": "eth",
+  "ticker": "usdt"
+ },
+ "usdtmatic": {
+  "logo": true,
+  "name": "Tether USD (Polygon)",
+  "network": "matic",
+  "ticker": "usdt"
+ },
+ "usdtop": {
+  "logo": true,
+  "name": "Tether (Optimism)",
+  "network": "op",
+  "ticker": "usdt"
+ },
+ "usdtopbnb": {
+  "logo": true,
+  "name": "Tether (opBNB)",
+  "network": "opbnb",
+  "ticker": "usdt"
+ },
+ "usdtsol": {
+  "logo": true,
+  "name": "Tether USD (Solana)",
+  "network": "sol",
+  "ticker": "usdt"
+ },
+ "usdtton": {
+  "logo": true,
+  "name": "Tether USD (TON)",
+  "network": "ton",
+  "ticker": "usdt"
+ },
+ "usdttrc20": {
+  "logo": true,
+  "name": "Tether USD (Tron)",
+  "network": "trx",
+  "ticker": "usdt"
+ },
+ "ust": {
+  "logo": true,
+  "memo": true,
+  "name": "TerraUSD",
+  "network": "luna",
+  "ticker": "ust"
+ },
+ "velo": {
+  "logo": true,
+  "name": "Velo",
+  "network": "bsc",
+  "ticker": "velo"
+ },
+ "verse": {
+  "logo": true,
+  "name": "Verse",
+  "network": "eth",
+  "ticker": "verse"
+ },
+ "vet": {
+  "logo": true,
+  "name": "VeChain",
+  "network": "vet",
+  "ticker": "vet"
+ },
+ "vib": {
+  "logo": true,
+  "name": "VIB",
+  "network": "eth",
+  "ticker": "vib"
+ },
+ "vlx": {
+  "logo": true,
+  "name": "Velas (mainnet)",
+  "network": "vlx",
+  "ticker": "vlx"
+ },
+ "vlxbsc": {
+  "logo": true,
+  "name": "Velas (Binance Smart Chain)",
+  "network": "bsc",
+  "ticker": "vlx"
+ },
+ "volt": {
+  "logo": true,
+  "name": "Volt Inu V3",
+  "network": "bsc",
+  "ticker": "volt"
+ },
+ "vps": {
+  "logo": true,
+  "name": "VPS AI",
+  "network": "eth",
+  "ticker": "vps"
+ },
+ "wabi": {
+  "logo": true,
+  "name": "Tael",
+  "network": "eth",
+  "ticker": "wabi"
+ },
+ "waves": {
+  "logo": true,
+  "name": "Waves",
+  "network": "waves",
+  "ticker": "waves"
+ },
+ "wbtcmatic": {
+  "logo": true,
+  "name": "Wrapped Bitcoin (Polygon)",
+  "network": "matic",
+  "ticker": "wbtc"
+ },
+ "wemixmainnet": {
+  "logo": true,
+  "name": "WEMIX",
+  "network": "wemix",
+  "ticker": "wemix"
+ },
+ "wintrc20": {
+  "logo": true,
+  "name": "WinLink (Tron)",
+  "network": "trx",
+  "ticker": "win"
+ },
+ "wolferc20": {
+  "logo": true,
+  "name": "Landwolf (Ethereum)",
+  "network": "eth",
+  "ticker": "wolf"
+ },
+ "x": {
+  "name": "X Empire",
+  "network": "ton",
+  "ticker": "x"
+ },
+ "xaut": {
+  "logo": true,
+  "name": "Tether Gold",
+  "network": "eth",
+  "ticker": "xaut"
+ },
+ "xcad": {
+  "logo": true,
+  "name": "XCAD Network",
+  "network": "eth",
+  "ticker": "xcad"
+ },
+ "xcur": {
+  "logo": true,
+  "name": "XCUR",
+  "network": "eth",
+  "ticker": "xcur"
+ },
+ "xdc": {
+  "logo": true,
+  "name": "XDC Network",
+  "network": "xdc",
+  "ticker": "xdc"
+ },
+ "xec": {
+  "logo": true,
+  "name": "eCash",
+  "network": "xec",
+  "ticker": "xec"
+ },
+ "xem": {
+  "logo": true,
+  "memo": true,
+  "name": "NEM",
+  "network": "xem",
+  "ticker": "xem"
+ },
+ "xlm": {
+  "logo": true,
+  "memo": true,
+  "name": "Stellar",
+  "network": "xlm",
+  "ticker": "xlm"
+ },
+ "xmr": {
+  "logo": true,
+  "name": "Monero",
+  "network": "xmr",
+  "ticker": "xmr"
+ },
+ "xrp": {
+  "logo": true,
+  "memo": true,
+  "name": "Ripple",
+  "network": "xrp",
+  "ticker": "xrp"
+ },
+ "xtz": {
+  "logo": true,
+  "name": "Tezos",
+  "network": "xtz",
+  "ticker": "xtz"
+ },
+ "xvg": {
+  "logo": true,
+  "name": "Verge",
+  "network": "xvg",
+  "ticker": "xvg"
+ },
+ "xym": {
+  "logo": true,
+  "name": "XYM",
+  "network": "xym",
+  "ticker": "xym"
+ },
+ "xyo": {
+  "logo": true,
+  "name": "XYO Network",
+  "network": "eth",
+  "ticker": "xyo"
+ },
+ "xzc": {
+  "logo": true,
+  "name": "Zcoin",
+  "network": "",
+  "ticker": "xzc"
+ },
+ "yfi": {
+  "logo": true,
+  "name": "yearn.finance",
+  "network": "eth",
+  "ticker": "yfi"
+ },
+ "zbc": {
+  "logo": true,
+  "name": "Zebec Protocol",
+  "network": "sol",
+  "ticker": "zbc"
+ },
+ "zec": {
+  "logo": true,
+  "name": "Zcash",
+  "network": "zec",
+  "ticker": "zec"
+ },
+ "zen": {
+  "logo": true,
+  "name": "Horizen",
+  "network": "zen",
+  "ticker": "zen"
+ },
+ "zent": {
+  "logo": true,
+  "name": "Zentry",
+  "network": "eth",
+  "ticker": "zent"
+ },
+ "zil": {
+  "logo": true,
+  "name": "Zilliqa",
+  "network": "zil",
+  "ticker": "zil"
+ },
+ "zk": {
+  "logo": true,
+  "name": "zkSync",
+  "network": "zksync",
+  "ticker": "zk"
+ },
+ "zksync": {
+  "logo": true,
+  "name": "Ethereum (ZkSync Era)",
+  "network": "zksync",
+  "ticker": "eth"
+ },
+ "zroarb": {
+  "logo": true,
+  "name": "LayerZero (Arbitrum One)",
+  "network": "arbitrum",
+  "ticker": "zro"
+ },
+ "zroerc20": {
+  "logo": true,
+  "name": "LayerZero (Ethereum)",
+  "network": "eth",
+  "ticker": "zro"
+ }
+}

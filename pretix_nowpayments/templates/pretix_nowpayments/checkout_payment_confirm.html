@@ -1,5 +1,14 @@
 {% load i18n %}
 
-<p>{% blocktrans trimmed %}
-    We will be redirect you to a page with the payment details. Once you have completed the payment, we will be redirect you back here for your ticket.
-{% endblocktrans %}</p>
+<p>
+    {% if estimate %}
+    {% blocktrans trimmed with name=currency_name estimate=estimate currency=currency %}
+        You pay with {{ name }}, about {{ estimate }} {{ currency }}.
+    {% endblocktrans %}
+    {% else %}
+    {% blocktrans trimmed with name=currency_name %}
+        You pay with {{ name }}.
+    {% endblocktrans %}
+    {% endif %}
+    {% trans "The next page shows the exact amount and the address to send it to." %}
+</p>

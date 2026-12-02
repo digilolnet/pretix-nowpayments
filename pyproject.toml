@@ -1,0 +1,64 @@
+[project]
+name = "pretix-nowpayments"
+dynamic = ["version"]
+description = "NOWPayments payment plugin for pretix"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+keywords = ["pretix", "nowpayments", "cryptocurrency", "monero", "bitcoin"]
+authors = [
+    {name = "İrem Kuyucu", email = "irem@digilol.net"},
+    {name = "Laurynas Četyrkinas", email = "laurynas@digilol.net"},
+]
+maintainers = [
+    {name = "Laurynas Četyrkinas", email = "laurynas@digilol.net"},
+]
+requires-python = ">=3.11"
+classifiers = [
+    "Framework :: Django",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Point-Of-Sale",
+]
+
+# pretix itself is deliberately not listed: plugins are installed into an
+# existing pretix environment (see PretixPluginMeta.compatibility).
+dependencies = [
+    "qrcode>=7",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pretix>=2025.1.0",
+    "pytest",
+    "pytest-django",
+    "pytest-mock",
+    "responses",
+    "flake8",
+    "isort",
+]
+
+[project.entry-points."pretix.plugin"]
+pretix_nowpayments = "pretix_nowpayments:PretixPluginMeta"
+
+[project.entry-points."distutils.commands"]
+build = "pretix_plugin_build.build:CustomBuild"
+
+[build-system]
+requires = [
+    "setuptools",
+    "pretix-plugin-build",
+]
+
+[project.urls]
+homepage = "https://github.com/digilolnet/pretix-nowpayments"
+repository = "https://github.com/digilolnet/pretix-nowpayments"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {attr = "pretix_nowpayments.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["pretix*"]
+namespaces = false

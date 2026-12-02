@@ -1,0 +1,54 @@
+# Fast native-architecture dev stack (no emulation), using pretix from PyPI
+# with Django's dev server instead of the amd64-only official image:
+#
+#   podman compose -f dev/compose.native.yaml up -d --build
+#
+# Web UI on http://localhost:8346, default login admin@localhost / admin.
+# For a test against the exact official production image, use dev/compose.yaml.
+services:
+  database:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_DB: pretix
+      POSTGRES_USER: pretix
+      POSTGRES_PASSWORD: pretix
+    volumes:
+      - pgdata-native:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pretix"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  pretix:
+    build:
+      context: ..
+      dockerfile: dev/Dockerfile.native
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8346:8000"
+    volumes:
+      - pretix-data-native:/data
+    environment:
+      # Set PRETIX_URL to expose the instance under a public URL, e.g. a
+      # tunnel (see dev/tunnel.sh); NOWPayments needs one to deliver IPNs.
+      PRETIX_PRETIX_URL: ${PRETIX_URL:-http://localhost:8346}
+      PRETIX_PRETIX_TRUST_X_FORWARDED_FOR: "on"
+      PRETIX_PRETIX_TRUST_X_FORWARDED_PROTO: "on"
+      PRETIX_PRETIX_INSTANCE_NAME: NOWPayments Dev (native)
+      PRETIX_PRETIX_CURRENCY: EUR
+      # pretix defaults DEBUG to true under runserver; keep it off so the
+      # vite/npm dev server isn't spawned (not available in this image)
+      PRETIX_DJANGO_DEBUG: "false"
+      PRETIX_DATABASE_BACKEND: postgresql
+      PRETIX_DATABASE_NAME: pretix
+      PRETIX_DATABASE_USER: pretix
+      PRETIX_DATABASE_PASSWORD: pretix
+      PRETIX_DATABASE_HOST: database
+      PRETIX_MAIL_FROM: pretix@localhost
+
+volumes:
+  pgdata-native:
+  pretix-data-native:

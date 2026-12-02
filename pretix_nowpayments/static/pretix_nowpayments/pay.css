@@ -1,0 +1,462 @@
+/*
+ * Pay page. Self-contained on purpose: no pretix theme, no web fonts, no
+ * third-party requests, and it works without JavaScript.
+ *
+ * The page is drawn as a ticket: a stub saying what is being paid for, a
+ * tear line, then the payment itself. Design decisions and the research
+ * behind them are in docs/PAY_PAGE.md.
+ */
+:root {
+    --np-bg: #e9ecf1;
+    --np-paper: #ffffff;
+    --np-well: #f3f5f8;
+    --np-ink: #14171c;
+    --np-muted: #586170;
+    --np-line: #d5dae2;
+    /* replaced by the shop's own brand color in pay.js */
+    --np-accent: #8e44b3;
+    --np-on-accent: #ffffff;
+    --np-ok: #177245;
+    --np-ok-bg: #e3f4ea;
+    --np-warn: #8a4b00;
+    --np-warn-bg: #fdf0d3;
+    --np-err: #9b1c1c;
+    --np-err-bg: #fde4e4;
+    /* digits inside addresses, to tell them from look-alike letters */
+    --np-digit: #7719aa;
+    --np-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --np-pad: 1.5rem;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --np-bg: #0e1116;
+        --np-paper: #191d24;
+        --np-well: #222730;
+        --np-ink: #eef1f5;
+        --np-muted: #a3acb9;
+        --np-line: #343b47;
+        --np-digit: #cf9bf5;
+        --np-ok: #6fd39b;
+        --np-ok-bg: #173224;
+        --np-warn: #f3c56b;
+        --np-warn-bg: #3a2c0c;
+        --np-err: #ff9d9d;
+        --np-err-bg: #3d1717;
+    }
+    footer img { filter: invert(1); }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--np-bg);
+    color: var(--np-ink);
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+p, h1, ol { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--np-accent); outline-offset: 2px; }
+
+/* ---- the ticket ---- */
+.ticket {
+    position: relative;
+    width: 100%;
+    max-width: 27rem;
+    padding: var(--np-pad);
+    background: var(--np-paper);
+    border: 1px solid var(--np-line);
+    border-radius: 14px;
+    /* clips the two tear-line notches into half circles */
+    overflow: hidden;
+}
+.stub {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+.stub-what { min-width: 0; }
+.stub-event { font-weight: 650; overflow-wrap: anywhere; }
+.stub-order, .stub-total span { color: var(--np-muted); font-size: .875rem; }
+.stub-total { text-align: right; flex-shrink: 0; }
+.stub-total span { display: block; }
+.stub-total strong { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+
+.tear {
+    position: relative;
+    margin: 1.25rem calc(var(--np-pad) * -1);
+    border-top: 2px dashed var(--np-line);
+}
+.tear::before, .tear::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--np-bg);
+    border: 1px solid var(--np-line);
+}
+.tear::before { left: -12px; }
+.tear::after { right: -12px; }
+
+h1 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 650;
+}
+
+/* ---- what to send, and where ---- */
+.send-grid { display: flex; flex-direction: column; }
+.field { margin-top: 1.25rem; }
+.field-label { font-size: .875rem; font-weight: 600; margin-bottom: .375rem; }
+.network {
+    margin-left: .375rem;
+    padding: .0625rem .4375rem;
+    border-radius: 999px;
+    border: 1px solid var(--np-line);
+    color: var(--np-muted);
+    font-size: .75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.field-hint { margin-top: .375rem; color: var(--np-muted); font-size: .8125rem; }
+.field-hint strong { color: var(--np-warn); }
+.field-hint.warn { color: var(--np-warn); font-weight: 600; }
+.rate { display: block; }
+#rate-count { font-variant-numeric: tabular-nums; color: var(--np-ink); }
+
+.copyrow {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .625rem .625rem .625rem .875rem;
+    background: var(--np-well);
+    border: 1px solid var(--np-line);
+    border-radius: 10px;
+}
+.field-required .copyrow { border-color: var(--np-warn); }
+.copyrow > p { flex: 1; min-width: 0; }
+/* one tap selects the whole value, also without JavaScript */
+.amount, .address { -webkit-user-select: all; user-select: all; }
+.amount {
+    font: 600 1.625rem/1.2 var(--np-mono);
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+}
+.amount .ticker {
+    font: 600 .9375rem/1 system-ui, sans-serif;
+    letter-spacing: 0;
+    color: var(--np-muted);
+    -webkit-user-select: none;
+    user-select: none;
+}
+.address {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .125rem .5rem;
+    font: .875rem/1.45 var(--np-mono);
+}
+.address b { font-weight: inherit; color: var(--np-digit); }
+/* the ends are what people actually compare; the middle stays legible */
+.address span { color: var(--np-muted); }
+.address span:first-child, .address span:nth-child(2),
+.address span:last-child, .address span:nth-last-child(2) {
+    color: var(--np-ink);
+    font-weight: 700;
+}
+.copyrow button {
+    display: none;
+    flex-shrink: 0;
+    min-height: 2.5rem;
+    padding: 0 .875rem;
+    border: 1px solid var(--np-line);
+    border-radius: 8px;
+    background: var(--np-paper);
+    color: var(--np-ink);
+    font: 600 .8125rem/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.js .copyrow button { display: inline-grid; place-items: center; }
+/*
+ * "Copy …" and "Copied ✓" share one grid cell, so the button is always as
+ * wide as the longer of the two and nothing moves when it is clicked.
+ */
+.copy-label, .copy-done { grid-area: 1 / 1; }
+.copy-done { visibility: hidden; }
+.copyrow.copied .copy-label { visibility: hidden; }
+.copyrow.copied .copy-done { visibility: visible; }
+.copyrow button:hover { border-color: var(--np-muted); }
+.copyrow button:active { transform: translateY(1px); }
+.copyrow.copied { border-color: var(--np-ok); }
+.copyrow.copied button {
+    background: var(--np-ok-bg);
+    border-color: var(--np-ok);
+    color: var(--np-ok);
+}
+
+/* ---- scan / open wallet ---- */
+.send-scan {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.qr {
+    position: relative;
+    padding: .625rem;
+    /* always dark-on-white, whatever the color scheme: scanners need it */
+    background: #fff;
+    border: 1px solid var(--np-line);
+    border-radius: 12px;
+}
+.qr svg { display: block; width: 184px; height: 184px; }
+.qr-coin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    background: #fff;
+    border-radius: 9px;
+    pointer-events: none;
+}
+/* CSS-only QR toggle: works with and without JavaScript */
+.qr-switch { display: flex; flex-direction: column; align-items: center; }
+.qr-switch input { position: absolute; opacity: 0; pointer-events: none; }
+#qm-uri:checked ~ #qr-addr, #qm-uri:checked ~ #qr-extra,
+#qm-addr:checked ~ #qr-uri, #qm-addr:checked ~ #qr-extra,
+#qm-extra:checked ~ #qr-uri, #qm-extra:checked ~ #qr-addr { display: none; }
+.qr-toggle {
+    display: flex;
+    margin-top: .625rem;
+    padding: 2px;
+    background: var(--np-well);
+    border: 1px solid var(--np-line);
+    border-radius: 999px;
+}
+.qr-toggle label {
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    color: var(--np-muted);
+    font-size: .75rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+#qm-uri:checked ~ .qr-toggle label[for="qm-uri"],
+#qm-addr:checked ~ .qr-toggle label[for="qm-addr"],
+#qm-extra:checked ~ .qr-toggle label[for="qm-extra"] {
+    background: var(--np-paper);
+    color: var(--np-ink);
+    box-shadow: 0 0 0 1px var(--np-line);
+}
+#qm-uri:focus-visible ~ .qr-toggle label[for="qm-uri"],
+#qm-addr:focus-visible ~ .qr-toggle label[for="qm-addr"],
+#qm-extra:focus-visible ~ .qr-toggle label[for="qm-extra"] {
+    outline: 2px solid var(--np-accent);
+    outline-offset: 2px;
+}
+.scan-hint { margin-top: .5rem; color: var(--np-muted); font-size: .8125rem; }
+.wallet-btn {
+    display: block;
+    width: 100%;
+    margin-top: .875rem;
+    padding: .8125rem 1rem;
+    border-radius: 10px;
+    background: var(--np-accent);
+    color: var(--np-on-accent);
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+}
+.wallet-btn:hover { filter: brightness(1.08); }
+.wallet-btn:active { transform: translateY(1px); }
+
+/*
+ * A phone cannot scan its own screen: there the wallet button is the way
+ * to pay and goes first. With room for two columns (someone at a computer,
+ * wallet on their phone) the QR code leads instead.
+ */
+@media (max-width: 43.99rem) {
+    .send-scan { display: contents; }
+    .wallet-btn { order: 1; margin-top: 1.25rem; }
+    .send-fields { order: 2; }
+    .qr-switch, .send-scan > .qr { order: 3; align-self: center; margin-top: 1.5rem; }
+    .scan-hint { order: 4; align-self: center; }
+    /* full-width values: an address in three-chunk rows is hard to compare */
+    .copyrow { flex-wrap: wrap; padding: .75rem .875rem; }
+    .copyrow > p { flex-basis: 100%; }
+    .copyrow button { flex: 1; }
+}
+@media (min-width: 44rem) {
+    :root { --np-pad: 2rem; }
+    .ticket { max-width: 46rem; }
+    .send-grid { flex-direction: row-reverse; align-items: flex-start; gap: 2rem; }
+    .send-fields { flex: 1; min-width: 0; }
+    .send-scan { flex-shrink: 0; width: 206px; margin-top: 1.25rem; }
+    .amount { font-size: 1.875rem; }
+}
+
+/* ---- payment seen: nothing left to do ---- */
+.seen p { margin-top: .5rem; color: var(--np-muted); }
+
+/* ---- progress ---- */
+.progress { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--np-line); }
+.steps {
+    display: flex;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    font-size: .8125rem;
+    color: var(--np-muted);
+}
+.steps li {
+    position: relative;
+    flex: 1;
+    padding-top: 2rem;
+    text-align: center;
+    counter-increment: step;
+}
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: -.75rem;
+    border-radius: 50%;
+    border: 2px solid var(--np-line);
+    background: var(--np-paper);
+    font: 600 .75rem/1.25rem system-ui, sans-serif;
+}
+/* connector to the previous step */
+.steps li + li::after {
+    content: "";
+    position: absolute;
+    top: calc(.75rem - 1px);
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--np-line);
+}
+.steps li[aria-current] { color: var(--np-ink); font-weight: 650; }
+.steps li[aria-current]::before {
+    border-color: var(--np-accent);
+    background: var(--np-accent);
+    color: var(--np-on-accent);
+}
+/* steps before the current one are done */
+.steps li:has(~ li[aria-current])::before {
+    content: "✓";
+    border-color: var(--np-ok);
+    background: var(--np-ok);
+    color: #fff;
+}
+.steps li:has(~ li[aria-current]) + li::after { background: var(--np-ok); }
+
+.status { display: flex; gap: .75rem; margin-top: 1.25rem; }
+.pulse {
+    flex-shrink: 0;
+    width: .625rem;
+    height: .625rem;
+    margin-top: .4375rem;
+    border-radius: 50%;
+    background: var(--np-accent);
+    animation: np-pulse 1.6s ease-out infinite;
+}
+@keyframes np-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--np-accent) 55%, transparent); }
+    100% { box-shadow: 0 0 0 .625rem transparent; }
+}
+.status-title { font-weight: 650; }
+.status-detail { color: var(--np-muted); font-size: .9375rem; }
+.status-check {
+    margin-top: .25rem;
+    color: var(--np-muted);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+}
+.status-check.offline { color: var(--np-warn); }
+
+/* ---- notices and small print ---- */
+.notice { padding: .875rem 1rem; border-radius: 10px; font-size: .9375rem; }
+.notice strong { display: block; }
+.notice.error { background: var(--np-err-bg); color: var(--np-err); }
+.keep {
+    margin-top: 1.25rem;
+    padding: .75rem .875rem;
+    border-radius: 10px;
+    background: var(--np-warn-bg);
+    color: var(--np-warn);
+    font-size: .875rem;
+}
+.fineprint { margin-top: 1.25rem; color: var(--np-muted); font-size: .75rem; }
+
+/* ---- the moment it is paid ---- */
+.paid[hidden] { display: none; }
+.paid {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    padding: var(--np-pad);
+    background: var(--np-paper);
+    color: var(--np-muted);
+    text-align: center;
+    animation: np-fade .25s ease-out;
+}
+.paid-title { color: var(--np-ink); font-size: 1.375rem; font-weight: 650; }
+.paid-mark {
+    position: relative;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: .75rem;
+    border-radius: 50%;
+    background: var(--np-ok);
+    animation: np-pop .45s cubic-bezier(.2, 1.4, .4, 1);
+}
+.paid-mark::after {
+    content: "";
+    position: absolute;
+    left: 1.4rem;
+    top: .95rem;
+    width: .95rem;
+    height: 1.7rem;
+    border: solid #fff;
+    border-width: 0 .3rem .3rem 0;
+    transform: rotate(45deg);
+}
+@keyframes np-fade { from { opacity: 0; } }
+@keyframes np-pop { from { transform: scale(.4); opacity: 0; } }
+
+footer {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .375rem;
+    color: var(--np-muted);
+    font-size: .8125rem;
+    opacity: .75;
+}
+footer a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+footer img { height: 1.5rem; }
+.footer-note { font-size: .75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pulse, .paid, .paid-mark { animation: none; }
+}

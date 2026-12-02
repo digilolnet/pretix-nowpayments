@@ -1,0 +1,4 @@
+[plugin]
+package = "pretix-nowpayments"
+modules = [ "pretix_nowpayments" ]
+marketplace_name = "nowpayments"

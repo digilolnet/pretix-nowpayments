@@ -1,0 +1,29 @@
+{% load i18n %}
+<dl class="dl-horizontal">
+    <dt>{% trans "NOWPayments payment ID" %}</dt>
+    <dd>{{ payment_info.payment_id }}</dd>
+    <dt>{% trans "Currency" %}</dt>
+    <dd>{{ payment_info.pay_currency|upper }}{% if payment_info.network %} ({{ payment_info.network|upper }}){% endif %}</dd>
+    <dt>{% trans "Amount requested" %}</dt>
+    <dd>{{ payment_info.pay_amount }}</dd>
+    {% if callback.actually_paid %}
+    <dt>{% trans "Amount received" %}</dt>
+    <dd>{{ callback.actually_paid }}</dd>
+    {% endif %}
+    {% if callback.outcome_amount %}
+    <dt>{% trans "Settled to your balance" %}</dt>
+    <dd>{{ callback.outcome_amount }} {{ callback.outcome_currency|upper }}</dd>
+    {% endif %}
+    <dt>{% trans "Deposit address" %}</dt>
+    <dd><code>{{ payment_info.pay_address }}</code></dd>
+    {% if payment_info.payin_extra_id %}
+    <dt>{% trans "Memo / tag" %}</dt>
+    <dd><code>{{ payment_info.payin_extra_id }}</code></dd>
+    {% endif %}
+    <dt>{% trans "Last reported status" %}</dt>
+    <dd>{{ callback.payment_status|default:"waiting" }}</dd>
+    {% if payment_info.quota_exceeded %}
+    <dt>{% trans "Attention" %}</dt>
+    <dd>{% trans "Payment was received but quota was exceeded. Resolve manually!" %}</dd>
+    {% endif %}
+</dl>

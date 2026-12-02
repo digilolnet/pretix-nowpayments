@@ -1,0 +1,24 @@
+# Native-architecture dev image (e.g. arm64 on Apple Silicon), built from the
+# pretix PyPI package instead of the amd64-only pretix/standalone image.
+# Dev only: runs Django's runserver (--insecure serves static files without
+# nginx; celery tasks run eagerly since no broker is configured).
+FROM docker.io/library/python:3.13-slim
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        build-essential gettext libpq-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir pretix psycopg2-binary
+
+COPY . /pretix-nowpayments
+RUN pip install --no-cache-dir /pretix-nowpayments
+
+# Regenerate the staticfiles manifest so it includes the plugin's assets
+RUN python -m pretix collectstatic --noinput | tail -1
+
+ENV PRETIX_PRETIX_DATADIR=/data
+RUN mkdir -p /data/media /data/logs
+
+EXPOSE 8000
+CMD ["sh", "-c", "python -m pretix migrate --noinput && exec python -m pretix runserver 0.0.0.0:8000 --insecure"]

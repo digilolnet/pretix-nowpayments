@@ -1,27 +1,207 @@
-{% load compress %}
 {% load i18n %}
 {% load static %}
+{% load money %}
 <!DOCTYPE html>
-<html>
+<html lang="{{ request.LANGUAGE_CODE }}"{% if accent %} data-accent="{{ accent.color }}" data-on-accent="{{ accent.on }}"{% endif %}>
 <head>
-    <title>Pay via NOWPayments.io</title>
-    <meta http-equiv="refresh" content="30">
+    <meta charset="utf-8">
+    <title>{% blocktrans with code=order.code %}Payment for order {{ code }}{% endblocktrans %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% compress css %}
-    <link rel="stylesheet" type="text/x-scss" href="{% static "pretixbase/scss/cachedfiles.scss" %}"/>
-    <link type="text/css" rel="stylesheet" href="{% static "pretix_nowpayments/style.css" %}">
-    {% endcompress %}
+    <meta name="robots" content="noindex">
+    <meta name="color-scheme" content="light dark">
+    <noscript><meta http-equiv="refresh" content="30"></noscript>
+    <link rel="stylesheet" href="{% static "pretix_nowpayments/pay.css" %}">
+    {# in the head so the shop color applies before first paint #}
+    <script src="{% static "pretix_nowpayments/pay.js" %}"></script>
 </head>
 <body>
-    <div class="container">
-      <h3>Send {{ amount }} {{ currency }} to</h3>
-      <img class="payment-qr" src="data:image/jpeg;base64,{{ qr }}">
-      <p><code class="address">{{ address }}</code></p>
-      <p>Status: {{ status }}</p>
-      <p>Keep this page open. We will redirect you to your ticket once we receive your payment.</p>
+  <main class="ticket">
+    {# What is being paid for, in the currency the customer was quoted in #}
+    <header class="stub">
+      <div class="stub-what">
+        <p class="stub-event">{{ event.name }}</p>
+        <p class="stub-order">{% blocktrans with code=order.code %}Order {{ code }}{% endblocktrans %}</p>
+      </div>
+      <p class="stub-total">
+        <span>{% trans "Total" %}</span>
+        <strong>{{ fiat_amount|money:fiat_currency }}</strong>
+      </p>
+    </header>
+    <div class="tear" aria-hidden="true"></div>
+
+    {% if quota_exceeded %}
+    <div class="notice error" role="alert">
+      <strong>{% trans "Your payment arrived, but the tickets sold out first." %}</strong>
+      {% if contact_email %}
+      {% blocktrans trimmed with email=contact_email code=order.code %}
+          Please write to {{ email }} and mention your order code {{ code }}
+          so we can sort this out.
+      {% endblocktrans %}
+      {% endif %}
     </div>
-    <footer>
-      <a href="https://digilol.net"><img src="{% static "pretix_nowpayments/powered-by-digilol.png" %}" alt="Powered by Digilol"></a>
-    </footer>
-  </body>
+    {% else %}
+
+    {% if step == 1 %}
+    <section class="send">
+      <h1>
+        {% blocktrans trimmed with name=currency_name %}Pay with {{ name }}{% endblocktrans %}
+      </h1>
+
+      <div class="send-grid">
+        <div class="send-fields">
+          <div class="field field-amount">
+            <p class="field-label" id="amount-label">{% if remaining %}{% trans "Send the remaining" %}{% else %}{% trans "Send exactly" %}{% endif %}</p>
+            <div class="copyrow" data-copy="amount">
+              <p class="amount" aria-labelledby="amount-label">
+                <span id="amount" data-quoted="{{ quoted_amount }}">{{ amount }}</span> <span class="ticker">{{ currency }}</span>
+              </p>
+              <button type="button"><span class="copy-label">{% trans "Copy amount" %}</span><span class="copy-done" aria-hidden="true">{% trans "Copied" %} ✓</span></button>
+            </div>
+            <p class="field-hint">
+              {% if remaining %}
+              <span id="partial-notice">
+                {% blocktrans trimmed with paid=actually_paid total=quoted_amount currency=currency %}
+                    <strong>We received {{ paid }} of {{ total }} {{ currency }} so far.</strong>
+                    Send the rest to the same address.
+                {% endblocktrans %}
+              </span>
+              {% else %}
+              {% trans "Your wallet adds its network fee on top of this amount." %}
+              {% endif %}
+              {% if rate_remaining is not None and status == 'waiting' %}
+              <span class="rate">
+                {% trans "Price held for" %}
+                <span id="rate-count" data-remaining="{{ rate_remaining }}">{% widthratio rate_remaining 60 1 %} {% trans "min" %}</span>{% trans ", then it follows the exchange rate." %}
+              </span>
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="field">
+            <p class="field-label" id="address-label">
+              {% blocktrans trimmed with name=address_coin %}To this {{ name }} address{% endblocktrans %}{% if network %}
+              <span class="network">{% blocktrans %}{{ network }} network{% endblocktrans %}</span>{% endif %}
+            </p>
+            <div class="copyrow" data-copy="address">
+              <p class="address" id="address" aria-labelledby="address-label">{{ address_html }}</p>
+              <button type="button"><span class="copy-label">{% trans "Copy address" %}</span><span class="copy-done" aria-hidden="true">{% trans "Copied" %} ✓</span></button>
+            </div>
+            <p class="field-hint">
+              {% trans "After pasting, check that your wallet shows the same address. Crypto payments cannot be reversed." %}
+            </p>
+          </div>
+
+          {% if extra_id %}
+          <div class="field field-required">
+            <p class="field-label" id="extra-label">{{ extra_label }} <span class="network">{% trans "required" %}</span></p>
+            <div class="copyrow" data-copy="extra">
+              <p class="address" id="extra" aria-labelledby="extra-label">{{ extra_id_html }}</p>
+              <button type="button"><span class="copy-label">{% trans "Copy" %}</span><span class="copy-done" aria-hidden="true">{% trans "Copied" %} ✓</span></button>
+            </div>
+            <p class="field-hint warn">
+              {% blocktrans trimmed with label=extra_label|lower %}
+                  Payments without the {{ label }} cannot be detected!
+              {% endblocktrans %}
+            </p>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="send-scan">
+          {% if qrs|length > 1 %}
+          <div class="qr-switch">
+            {% for q in qrs %}<input type="radio" name="qrmode" id="qm-{{ q.key }}"{% if forloop.first %} checked{% endif %}>{% endfor %}
+            {% for q in qrs %}
+            <div class="qr" id="qr-{{ q.key }}" role="img" aria-label="{% trans "QR code" %}: {{ q.label }}">
+              {{ q.svg }}
+              {% if coin_logo %}<img class="qr-coin" src="{% static coin_logo %}" alt="">{% endif %}
+            </div>
+            {% endfor %}
+            <div class="qr-toggle">
+              {% for q in qrs %}<label for="qm-{{ q.key }}">{{ q.label }}</label>{% endfor %}
+            </div>
+          </div>
+          {% else %}
+          <div class="qr" role="img" aria-label="{% trans "QR code" %}">
+            {{ qrs.0.svg }}
+            {% if coin_logo %}<img class="qr-coin" src="{% static coin_logo %}" alt="">{% endif %}
+          </div>
+          {% endif %}
+          <p class="scan-hint">{% trans "Scan with your wallet app" %}</p>
+          {% if wallet_uri %}
+          <a class="wallet-btn" href="{{ wallet_uri }}">{% trans "Open in wallet app" %}</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+    {% else %}
+    <section class="seen">
+      <h1>
+        {% trans "We have your payment" %}
+      </h1>
+      <p>
+        {% blocktrans trimmed with amount=quoted_amount currency=currency %}
+            {{ amount }} {{ currency }} is on its way. Please do not send it again.
+        {% endblocktrans %}
+      </p>
+    </section>
+    {% endif %}
+
+    {# Progress: where the payment is, what happens next, and proof the page is alive #}
+    <section class="progress" data-step="{{ step }}">
+      <ol class="steps">
+        <li{% if step == 1 %} aria-current="step"{% endif %}>{% trans "Send payment" %}</li>
+        <li{% if step == 2 %} aria-current="step"{% endif %}>{% trans "Seen on the network" %}</li>
+        <li{% if step == 3 %} aria-current="step"{% endif %}>{% trans "Confirmed" %}</li>
+      </ol>
+      <div class="status" role="status" aria-live="polite">
+        <span class="pulse" aria-hidden="true"></span>
+        <div>
+          <p class="status-title" id="status-text" data-status="{{ status }}"
+             data-status-url="{{ status_url }}">{{ status_title }}</p>
+          <p class="status-detail" id="status-detail">{{ status_detail }}</p>
+          <p class="status-check" id="status-check"
+             data-label="{% trans "Last checked at" %}"
+             data-offline="{% trans "Connection lost, trying again…" %}">
+            <noscript>{% trans "This page reloads every 30 seconds to check." %}</noscript>
+          </p>
+        </div>
+      </div>
+      {{ status_texts|json_script:"status-texts" }}
+    </section>
+
+    {% if not order.email %}
+    <p class="keep">
+      <strong>{% trans "Bookmark this page." %}</strong>
+      {% blocktrans trimmed %}
+          Your order has no email address, so this link is the only way back
+          to your payment and tickets.
+      {% endblocktrans %}
+    </p>
+    {% endif %}
+
+    <p class="fineprint">
+      {% blocktrans trimmed %}
+          Processed by NOWPayments (<a href="https://nowpayments.io/doc/fd-tos.pdf" target="_blank" rel="noopener">ToS</a>).
+          Completed payments are non-refundable.
+      {% endblocktrans %}
+    </p>
+    {% endif %}
+
+    <div class="paid" id="paid" hidden>
+      <div class="paid-mark" aria-hidden="true"></div>
+      <p class="paid-title">{% trans "Payment complete" %}</p>
+      <p>{% trans "Taking you to your order…" %}</p>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://www.digilol.net" target="_blank" rel="noopener">
+      <span>{% trans "Powered by" %}</span>
+      <img src="{% static "pretix_nowpayments/digilol-black.svg" %}" alt="Digilol">
+    </a>
+    <span class="footer-note">{% trans "This page is fully functional without JavaScript." %}</span>
+  </footer>
+
+</body>
 </html>

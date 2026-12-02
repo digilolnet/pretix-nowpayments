@@ -1,0 +1,19 @@
+{% load i18n %}
+<p>
+    {% blocktrans trimmed with amount=payment_info.pay_amount currency=currency %}
+        Please send exactly {{ amount }} {{ currency }} to the following address:
+    {% endblocktrans %}
+</p>
+<p><code>{{ payment_info.pay_address }}</code></p>
+{% if payment_info.payin_extra_id %}
+<p>
+    <strong>{% blocktrans trimmed with extra_id=payment_info.payin_extra_id label=extra_label %}
+        You must include the {{ label }}: {{ extra_id }}
+    {% endblocktrans %}</strong>
+</p>
+{% endif %}
+<p>
+    <a href="{{ pay_url }}" class="btn btn-primary" target="_blank">
+        {% trans "Open payment page with QR code" %}
+    </a>
+</p>

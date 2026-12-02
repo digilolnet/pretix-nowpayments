@@ -1,5 +1,6 @@
 # NOWPayments plugin for Pretix.
 # Copyright (C) 2023 İrem Kuyucu <irem@digilol.net>
+# Copyright (C) 2026 Laurynas Četyrkinas <laurynas@digilol.net>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as
@@ -14,16 +15,17 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-from django.conf.urls import include
-from django.urls import re_path
-
+from django.urls import include, re_path
 from pretix.multidomain import event_url
 
-from .views import webhook, pay
+from .views import pay, status, webhook
 
 event_patterns = [
     re_path(r'^nowpayments/', include([
         event_url(r'^webhook/$', webhook, name='webhook', require_live=False),
-        re_path(r'^pay/$', pay, name='pay')
+        re_path(r'^pay/(?P<order>[^/]+)/(?P<secret>[A-Za-z0-9]+)/(?P<payment>\d+)/$',
+                pay, name='pay'),
+        re_path(r'^status/(?P<order>[^/]+)/(?P<secret>[A-Za-z0-9]+)/(?P<payment>\d+)/$',
+                status, name='status'),
     ]))
 ]

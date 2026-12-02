@@ -1,5 +1,6 @@
 # NOWPayments plugin for Pretix.
 # Copyright (C) 2023 İrem Kuyucu <irem@digilol.net>
+# Copyright (C) 2026 Laurynas Četyrkinas <laurynas@digilol.net>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as
@@ -15,173 +16,297 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import logging
-from time import sleep
+import re
 from collections import OrderedDict
-
-from nowpayments import NOWPayments
-from nowpayments.sandbox import NOWPaymentsSandbox
-
+from decimal import Decimal
 from django import forms
 from django.contrib import messages
+from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.template.loader import get_template
-
-from pretix.helpers.urls import build_absolute_uri as build_global_uri
-from pretix.base.decimal import round_decimal
-from pretix.base.models import Event, Order, OrderPayment, OrderRefund, Quota
+from django.utils.translation import gettext_lazy as _
+from functools import cached_property
+from pretix.base.forms import SecretKeySettingsField
+from pretix.base.models import Event, OrderPayment
 from pretix.base.payment import BasePaymentProvider, PaymentException
-from pretix.base.services.mail import SendMailException
 from pretix.base.settings import SettingsSandbox
-from pretix.multidomain.urlreverse import build_absolute_uri
+from pretix.multidomain.urlreverse import build_absolute_uri, eventreverse
+
+from .api import NowPaymentsClient, NowPaymentsError
+from .currencies import (
+    approx_amount,
+    currency_name,
+    display_ticker,
+    memo_label,
+    plain_amount,
+)
 
 logger = logging.getLogger('pretix.plugins.nowpayments')
+
+DEFAULT_CURRENCIES = 'xmr,btc'
+TICKER_RE = re.compile(r'^[a-z0-9]+$')
+
+
+def parse_tickers(raw):
+    return [t.strip().lower() for t in (raw or '').split(',') if t.strip()]
+
 
 class NowPayments(BasePaymentProvider):
     identifier = 'nowpayments'
     verbose_name = 'NOWPayments'
-    is_meta = True
-    payment_form_fields = OrderedDict(
-        [
-            ('currency', forms.ChoiceField(
-                label='Currency',
-                initial='Monero',
-                choices=(
-                    ('xmr', 'Monero'),
-                    ('btc', 'Bitcoin'))))
-        ])
+    public_name = _('Cryptocurrency')
+    abort_pending_allowed = True
 
     def __init__(self, event: Event):
         super().__init__(event)
         self.settings = SettingsSandbox('payment', 'nowpayments', event)
 
     @property
+    def test_mode_message(self):
+        if self.settings.get('endpoint') == 'sandbox':
+            return _('The NOWPayments sandbox API is being used, no money will actually be '
+                     'transferred.')
+        return None
+
+    @property
     def settings_form_fields(self):
-        d = OrderedDict(list(super().settings_form_fields.items()) +
-            [
-                ('endpoint', forms.ChoiceField(
-                    label='Endpoint',
-                    initial='live',
-                    choices=(
-                        ('live', 'Use production API to accept money'),
-                        ('sandbox', 'Use sandbox API to test')))),
-                ('api_key', forms.CharField(label='API key')),
-                ('ipn', forms.CharField(label='IPN secret key')),
-                ('email', forms.EmailField(label='Contact e-mail'))
-            ])
+        d = OrderedDict(list(super().settings_form_fields.items()) + [
+            ('endpoint', forms.ChoiceField(
+                label=_('Endpoint'),
+                initial='live',
+                choices=(
+                    ('live', _('Use production API to accept money')),
+                    ('sandbox', _('Use sandbox API to test')),
+                ))),
+            ('api_key', SecretKeySettingsField(label=_('API key'))),
+            ('ipn', SecretKeySettingsField(
+                label=_('IPN secret key'),
+                help_text=_('Generated in the NOWPayments dashboard under Settings → Payments. '
+                            'Required, payments are only marked as paid via signed IPN '
+                            'callbacks.'))),
+            ('currencies', forms.CharField(
+                label=_('Accepted cryptocurrencies'),
+                initial=DEFAULT_CURRENCIES,
+                help_text=_('Comma-separated list of NOWPayments currency tickers, e.g. '
+                            '"xmr,btc,ltc,usdttrc20". Each currency must also be enabled in '
+                            'your NOWPayments dashboard coin settings.'))),
+            ('confirm_on', forms.ChoiceField(
+                label=_('Mark order as paid on status'),
+                initial='confirmed',
+                choices=(
+                    ('confirmed', _('"confirmed" – customer\'s transaction has enough blockchain '
+                                    'confirmations (faster for the customer)')),
+                    ('finished', _('"finished" – funds have settled in your NOWPayments balance '
+                                   '(recommended by NOWPayments)')),
+                ))),
+            ('email', forms.EmailField(
+                label=_('Contact e-mail'),
+                required=False,
+                help_text=_('Shown to customers if something requires manual intervention, e.g. '
+                            'their payment arrived after tickets sold out.'))),
+        ])
         return d
 
-    def _init_api(self):
-        if self.settings.get('endpoint') == 'sandbox':
-            payment = NOWPaymentsSandbox(self.settings.get('api_key'))
-            return payment
-        else:
-            payment = NOWPayments(self.settings.get('api_key'))
-            return payment
+    def settings_form_clean(self, cleaned_data):
+        cleaned_data = super().settings_form_clean(cleaned_data)
+        key = 'payment_nowpayments_currencies'
+        if cleaned_data.get(key):
+            tickers = parse_tickers(cleaned_data[key])
+            invalid = [t for t in tickers if not TICKER_RE.match(t)]
+            if invalid:
+                raise ValidationError({key: _('Invalid currency ticker: {}').format(
+                    ', '.join(invalid))})
+            cleaned_data[key] = ','.join(dict.fromkeys(tickers))
+        return cleaned_data
 
-    def checkout_prepare(self, request, cart):
-        form = self.payment_form(request)
-        if form.is_valid():
-            currency = form.cleaned_data['currency']
-            request.session['nowpayments_payment_currency'] = currency
-            logger.info("Selected: " + currency)
+    @cached_property
+    def client(self) -> NowPaymentsClient:
+        return NowPaymentsClient(
+            self.settings.get('api_key', ''),
+            sandbox=self.settings.get('endpoint') == 'sandbox',
+        )
 
-        nowp = self._init_api()
+    @property
+    def _configured_currencies(self):
+        return (parse_tickers(self.settings.get('currencies'))
+                or parse_tickers(DEFAULT_CURRENCIES))
+
+    @property
+    def payment_form_fields(self):
+        return OrderedDict([
+            ('currency', forms.ChoiceField(
+                label=_('Pay with'),
+                choices=[(t, currency_name(t)) for t in self._configured_currencies],
+            )),
+        ])
+
+    def _available_currencies(self):
+        """
+        Currencies currently enabled on the NOWPayments account, cached
+        briefly so checkout doesn't hit the API on every request.
+        """
+        key = 'pretix_nowpayments_coins_{}_{}'.format(
+            self.event.pk, self.settings.get('endpoint', 'live'))
+        coins = cache.get(key)
+        if coins is None:
+            coins = [c.lower() for c in self.client.currencies()]
+            cache.set(key, coins, 300)
+        return coins
+
+    def _check_availability(self, request, total, currency):
+        if currency not in self._configured_currencies:
+            messages.error(request, _('Please select a currency to pay with.'))
+            return False
 
         try:
-            api_status = nowp.get_api_status()
-        except Exception as e:
-            messages.error(request,
-                '{}: {}'.format("Failed to get NOWPayments API status.", e))
-            return False
-        if api_status['message'] != 'OK':
-            messages.error("NOWPayments API is currently unavailable. Try again later.")
-            return False
-
-        # Some NOWPayments API endpoints can be unstable, retrying works.
-        for _ in range(5):
-            try:
-                currencies = nowp.get_available_currencies()
-            except Exception as e:
-                err = e
-                sleep(0.5)
-                continue
-            else:
-                break
-        else:
-            # All attempts failed.
-            messages.error(request,
-                '{}: {}'.format("Try again. Failed to get available currencies from NOWPayments.", err))
+            if currency not in self._available_currencies():
+                messages.error(request, _('The selected currency is currently unavailable, '
+                                          'please choose a different one.'))
+                return False
+            min_amount = self.client.min_amount(currency)
+            estimate = self.client.estimate(total, self.event.currency.lower(), currency)
+            estimated = Decimal(str(estimate['estimated_amount']))
+            minimum = Decimal(str(min_amount['min_amount']))
+        except (NowPaymentsError, KeyError, ArithmeticError) as e:
+            logger.warning('NOWPayments availability check failed: %r', e)
+            messages.error(request, _('Failed to contact NOWPayments, please try again '
+                                      'later.'))
             return False
 
-        if currency not in currencies['currencies']:
-            messages.error("The selected currency is currently unavailable on NOWPayments.")
+        if minimum > estimated:
+            messages.error(request, _('This order total is below the minimum amount NOWPayments '
+                                      'accepts for the selected currency. Please choose a '
+                                      'different currency.'))
             return False
 
-        for _ in range(5):
-            try:
-                min_amount = nowp.get_minimum_payment_amount(currency)
-            except Exception as e:
-                err = e
-                sleep(0.5)
-                continue
-            else:
-                break
-        else:
-            messages.error(request,
-                '{}: {}'.format("Try again. Failed to get minimum payment amount from NOWPayments.", err))
-            return False
-
-        for _ in range(5):
-            try:
-                est_amount = nowp.get_estimate_price(cart['total'], self.event.currency.lower(), currency)
-            except Exception as e:
-                err = e
-                sleep(0.5)
-                continue
-            else:
-                break
-        else:
-            messages.error(request,
-                '{}: {}'.format("Try again. Failed to get price estimate from NOWPayments.", err))
-            return False
-
-        if min_amount['min_amount'] > float(est_amount['estimated_amount']):
-            messages.error(request,
-                "Payment amount cannot be smaller than the minimum allowed amount.")
-            return False
+        # an estimate: a few significant digits, not false precision
+        request.session['payment_nowpayments_estimate'] = approx_amount(estimated)
         return True
+
+    def checkout_prepare(self, request, cart):
+        if not super().checkout_prepare(request, cart):
+            return False
+        currency = request.session.get('payment_nowpayments_currency')
+        return self._check_availability(request, cart['total'], currency)
+
+    def payment_prepare(self, request, payment):
+        if not super().payment_prepare(request, payment):
+            return False
+        currency = request.session.get('payment_nowpayments_currency')
+        return self._check_availability(request, payment.amount, currency)
 
     def payment_is_valid_session(self, request):
-        return True
+        return bool(request.session.get('payment_nowpayments_currency'))
 
-    def checkout_confirm_render(self, request):
+    def checkout_confirm_render(self, request, order=None, info_data=None):
         template = get_template('pretix_nowpayments/checkout_payment_confirm.html')
-        ctx = {'request': request, 'event': self.event, 'settings': self.settings}
+        ctx = {
+            'request': request,
+            'event': self.event,
+            'currency_name': currency_name(
+                request.session.get('payment_nowpayments_currency', '')),
+            'currency': display_ticker(
+                request.session.get('payment_nowpayments_currency', '')),
+            'estimate': request.session.get('payment_nowpayments_estimate'),
+        }
         return template.render(ctx)
 
-    def execute_payment(self, request, order_payment):
-        currency = request.session['nowpayments_payment_currency']
-        callback_url = build_absolute_uri(request.event, 'plugins:pretix_nowpayments:webhook')
-        order_desc = 'Order #{} for {}'.format(order_payment.order.code, request.event.name) 
-        nowp = self._init_api()
+    def execute_payment(self, request, payment: OrderPayment):
+        currency = request.session.get('payment_nowpayments_currency')
+        if not currency:
+            raise PaymentException(_('Your session expired, please select the payment method '
+                                     'again.'))
 
-        for _ in range(5):
-            try:
-                created_payment = nowp.create_payment(order_payment.amount, self.event.currency.lower(), currency,
-                    ipn_callback_url = callback_url, order_id = order_payment.order.code,
-                    order_description = order_desc)
-            except Exception as e:
-                err = e
-                sleep(0.5)
-                continue
-            else:
-                break
-        else:
+        callback_url = build_absolute_uri(self.event, 'plugins:pretix_nowpayments:webhook')
+        order_desc = 'Order {} for {}'.format(payment.order.code, str(self.event.name))
+
+        try:
+            created = self.client.create_payment(
+                payment.amount, self.event.currency.lower(), currency,
+                ipn_callback_url=callback_url,
+                # full_id (CODE-P-x) lets the webhook find this exact payment
+                order_id=payment.full_id,
+                order_description=order_desc,
+            )
+        except NowPaymentsError as e:
             raise PaymentException(
-                '{}: {}'.format("Failed to create payment on NOWPayments.", err))
+                _('Failed to create the payment on NOWPayments, please try again.')) from e
 
-        request.session['nowpayments_payment_amount'] = created_payment['pay_amount']
-        request.session['nowpayments_payment_address'] = created_payment['pay_address']
-        request.session['order_id'] = order_payment.id
-        request.session['order_code'] = order_payment.order.code
+        if not created.get('pay_address') or not created.get('pay_amount'):
+            logger.error('NOWPayments create_payment returned unexpected data: %s', created)
+            raise PaymentException(_('NOWPayments returned an invalid response, please try '
+                                     'again.'))
 
-        return build_absolute_uri(request.event, 'plugins:pretix_nowpayments:pay')
+        payment.info_data = {
+            'payment_id': str(created.get('payment_id')),
+            'pay_address': created['pay_address'],
+            'pay_amount': plain_amount(created['pay_amount']),
+            'pay_currency': currency,
+            'payin_extra_id': created.get('payin_extra_id'),
+            'network': created.get('network'),
+            'purchase_id': created.get('purchase_id'),
+            'created_at': created.get('created_at'),
+            'valid_until': created.get('valid_until'),
+            'expiration_estimate_date': created.get('expiration_estimate_date'),
+        }
+        payment.save(update_fields=['info'])
+
+        return eventreverse(self.event, 'plugins:pretix_nowpayments:pay', kwargs={
+            'order': payment.order.code,
+            'secret': payment.order.secret,
+            'payment': payment.local_id,
+        })
+
+    def payment_pending_render(self, request, payment: OrderPayment) -> str:
+        template = get_template('pretix_nowpayments/pending.html')
+        info = payment.info_data
+        ctx = {
+            'payment_info': info,
+            'payment': payment,
+            'currency': display_ticker(info.get('pay_currency') or ''),
+            'extra_label': memo_label(info.get('pay_currency') or ''),
+            'pay_url': eventreverse(self.event, 'plugins:pretix_nowpayments:pay', kwargs={
+                'order': payment.order.code,
+                'secret': payment.order.secret,
+                'payment': payment.local_id,
+            }),
+        }
+        return template.render(ctx)
+
+    def payment_control_render(self, request, payment: OrderPayment) -> str:
+        template = get_template('pretix_nowpayments/control.html')
+        info = payment.info_data
+        ctx = {
+            'payment_info': info,
+            'callback': info.get('callback', {}),
+            'payment': payment,
+        }
+        return template.render(ctx)
+
+    def payment_control_render_short(self, payment: OrderPayment) -> str:
+        info = payment.info_data
+        return '{} {}'.format(
+            (info.get('pay_currency') or '').upper(), info.get('payment_id', ''))
+
+    def matching_id(self, payment: OrderPayment):
+        return payment.info_data.get('payment_id')
+
+    def api_payment_details(self, payment: OrderPayment):
+        info = payment.info_data
+        return {
+            'payment_id': info.get('payment_id'),
+            'pay_currency': info.get('pay_currency'),
+            'pay_amount': info.get('pay_amount'),
+            'pay_address': info.get('pay_address'),
+            'payment_status': info.get('callback', {}).get('payment_status'),
+        }
+
+    def shred_payment_info(self, obj):
+        if not obj.info:
+            return
+        d = obj.info_data
+        for k in ('pay_address', 'payin_extra_id'):
+            d.pop(k, None)
+        d['_shredded'] = True
+        obj.info_data = d
+        obj.save(update_fields=['info'])

@@ -1,5 +1,6 @@
 # NOWPayments plugin for Pretix.
 # Copyright (C) 2023 İrem Kuyucu <irem@digilol.net>
+# Copyright (C) 2026 Laurynas Četyrkinas <laurynas@digilol.net>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as
@@ -14,13 +15,10 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-from django.utils.translation import gettext_lazy
-from . import __version__
+from django.utils.translation import gettext_lazy as _
+from pretix.base.plugins import PluginConfig
 
-try:
-    from pretix.base.plugins import PluginConfig
-except ImportError:
-    raise RuntimeError("Please use pretix 2.7 or above to run this plugin!")
+from . import __version__
 
 
 class PluginApp(PluginConfig):
@@ -29,13 +27,21 @@ class PluginApp(PluginConfig):
     verbose_name = "NOWPayments"
 
     class PretixPluginMeta:
-        name = gettext_lazy("NOWPayments")
+        name = _("NOWPayments")
         author = "Digilol"
-        description = gettext_lazy("NOWPayments payment plugin.")
+        description = _(
+            "Accept cryptocurrency payments (Monero, Bitcoin and more) via NOWPayments. "
+            "Customers pay directly to a deposit address and never leave your shop."
+        )
         visible = True
         version = __version__
         category = "PAYMENT"
-        compatibility = "pretix>=2.7.0"
+        # log_entry_types registry is available from 2025.1
+        compatibility = "pretix>=2025.1.0"
+        settings_links = [
+            ((_("Payment"), _("NOWPayments")),
+             "control:event.settings.payment.provider", {"provider": "nowpayments"}),
+        ]
 
     def ready(self):
-        from . import signals
+        from . import signals  # NOQA
